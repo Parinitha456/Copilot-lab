@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ludo Demo</title>
+    <style>
+      body { font-family: system-ui, Arial; padding: 12px; }
+      #board { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .panel { border: 1px solid #ddd; padding: 8px; border-radius: 6px; }
+      .player { padding: 6px; margin-bottom: 6px; border-radius: 4px; background: #f7f7f7; }
+      .my { font-weight: bold; }
+      .token { display:inline-block; padding:4px 8px; margin:2px; border-radius:12px; color:white; }
+      .c0{background:#e74c3c}.c1{background:#3498db}.c2{background:#2ecc71}.c3{background:#f1c40f;color:#222}
+      button { padding:6px 10px; margin:6px 0; }
+    </style>
+  </head>
+  <body>
+    <h2>Ludo — Minimal Demo</h2>
+
+    <div>
+      Name: <input id="name" value="Player" />
+      <button id="createBtn">Create Room</button>
+      Room ID: <input id="roomId" />
+      <button id="joinBtn">Join Room</button>
+    </div>
+
+    <div id="status" style="margin-top:10px"></div>
+
+    <div id="board" style="display:none">
+      <div class="panel">
+        <h3>Players</h3>
+        <div id="players"></div>
+        <div>Turn: <span id="turnColor">-</span></div>
+        <div>Last dice: <span id="lastDice">-</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Your Controls</h3>
+        <div id="controls">
+          <button id="rollBtn">Roll Dice</button>
+          <div id="possibleMoves"></div>
+        </div>
+        <h4>Tokens</h4>
+        <div id="tokens"></div>
+      </div>
+
+      <div class="panel" style="grid-column: 1 / -1">
+        <h3>Log</h3>
+        <pre id="log" style="height:160px; overflow:auto; background:#111; color:#fff; padding:8px; border-radius:6px;"></pre>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
